@@ -1,5 +1,6 @@
 const { useState, useEffect, useCallback } = React;
 const html = htm.bind(React.createElement);
+const API_BASE_URL = "https://sentinelai-backend-wf3f.onrender.com";
 
 const PRESETS = {
   benign: {
@@ -78,7 +79,7 @@ function decisionClass(decision) {
 }
 
 async function apiJson(url, options = {}) {
-  const resp = await fetch(url, {
+  const resp = await fetch(`${API_BASE_URL}${url}`, {
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
   });
